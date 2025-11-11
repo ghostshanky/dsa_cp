@@ -1,0 +1,32 @@
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build files
+*.exe
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+build/
+cmake-build-*/
+
+# Generated data files
+frontend/data/*.json
+frontend/data/*.csv
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# QGIS project files (can be large)
+qgis/*.qgz
