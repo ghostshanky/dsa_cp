@@ -1,0 +1,8 @@
+{
+  "algorithm": "UCS",
+  "start": 54,
+  "goal": 9,
+  "found": true,
+  "path": [54, 27, 1, 10, 9],
+  "total_distance": 818.000
+}

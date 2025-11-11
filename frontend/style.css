@@ -1,0 +1,116 @@
+/* Basic layout (updated) */
+:root{
+    --ui-width: 320px;
+    --ui-bg: #0f1720;
+    --ui-foreground: #e6eef8;
+    --panel-border: rgba(255,255,255,0.04);
+}
+
+/* Ensure body & html fill viewport */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #071018;
+    color: var(--ui-foreground);
+}
+
+/* Left UI panel */
+#ui {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--ui-width);
+    bottom: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    background: var(--ui-bg);
+    color: var(--ui-foreground);
+    overflow-y: auto;
+    border-right: 1px solid var(--panel-border);
+    z-index: 1000;               /* ensure UI sits above the map */
+    transition: transform 220ms ease, width 220ms ease, opacity 180ms ease;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+/* Collapsed UI helper: add/remove this class to hide the panel */
+#ui.collapsed {
+    transform: translateX(calc(-1 * var(--ui-width)));
+    width: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Titles and controls */
+#ui h2 { margin: 0 0 12px 0; font-size: 20px; }
+.controls { display:flex; gap:8px; flex-wrap:wrap; margin-bottom: 12px; }
+.controls button {
+    padding:8px 10px;
+    background:#1f2937;
+    color:var(--ui-foreground);
+    border:1px solid rgba(255,255,255,0.06);
+    cursor:pointer;
+    border-radius:6px;
+    transition: transform 120ms ease, background 120ms;
+}
+.controls button:hover { transform: translateY(-1px); background: #27303a; }
+.controls label#info { margin-left:auto; align-self:center; font-size:13px; opacity:0.95; }
+
+/* Legend */
+.legend { margin-top:14px; display:flex; flex-direction:column; gap:8px; font-size:14px; }
+.legend .dot { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:8px; vertical-align:middle; }
+.legend .line { display:inline-block; width:28px; height:8px; vertical-align:middle; margin-right:8px; border-radius:4px; }
+.dot.node { background:#2b8cbe; }         /* nodes */
+.line.edge { background:#9aa6b2; opacity:0.6; }   /* edges */
+.line.path { background:#f97316; }         /* highlighted path */
+
+/* Map container: fill remaining viewport; ensure explicit height for Leaflet */
+#map {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: var(--ui-width);      /* leave room for UI */
+    height: 100vh;
+    transition: left 220ms ease;
+    background: #dfe9ef;       /* subtle fallback background while image loads */
+    z-index: 0;
+}
+
+/* If UI is collapsed, let the map use the full width */
+#ui.collapsed + #map,
+#ui.collapsed ~ #map {
+    left: 0;
+}
+
+/* Responsive: on small screens put UI at top and map below */
+@media (max-width: 800px) {
+    :root { --ui-width: 100%; }   /* treat UI as full width at top */
+    #ui {
+        position: relative;
+        width: 100%;
+        height: auto;
+        bottom: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--panel-border);
+    }
+    #map {
+        left: 0;
+        top: 160px; /* reserve space for UI header; if UI taller it will push map down naturally */
+        height: calc(100vh - 160px);
+    }
+    /* tighten control buttons on mobile */
+    .controls { gap:6px; }
+    .controls button { padding:6px 8px; font-size: 14px; }
+}
+
+/* Tiny touch improvements */
+.controls button:active { transform: translateY(0); }
+
+/* Utility: hidden helper for small debug text */
+.small-note { font-size:12px; color: rgba(230,238,248,0.8); }
+
+/* Ensure popup z-index > UI so popups are readable if needed */
+.leaflet-popup { z-index: 1200 !important; }

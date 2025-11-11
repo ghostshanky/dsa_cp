@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Spider Web Map — Visualization</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <!-- Leaflet CSS (CDN) - no integrity to avoid blocking during dev -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Your stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="ui">
+    <h2>Spider Web Map</h2>
+    <div class="controls">
+        <button id="btn-refresh">Refresh data (reload JSON)</button>
+        <button id="btn-center">Center Map</button>
+        <label id="info">Status: ready</label>
+    </div>
+
+    <div class="legend">
+        <div><span class="dot node"></span> Node</div>
+        <div><span class="line edge"></span> Edge</div>
+        <div><span class="line path"></span> Shortest Path</div>
+    </div>
+</div>
+
+<div id="map"></div>
+
+<!-- Leaflet JS (CDN) - no integrity -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Your app script -->
+<script src="script.js"></script>
+</body>
+</html>
